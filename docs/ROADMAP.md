@@ -39,8 +39,9 @@ The recorded live results above come from the dated release receipts; this roadm
 | 3 Verify Plan and resolve its save race | P01–P05 | Existing notebook contracts pass; CAS proposal is either implemented and verified or explicitly deferred with the limitation retained |
 | 4 Verify the editorial site | W01–W03 | Serving, discovery, publication boundaries, metrics, and app links pass |
 | 5 Make completion repeatable | X01, X02, X03 | Checks are runnable, operating decisions are explicit, and all required items have release evidence |
+| 6 Keep the published policies | L01, L02, L03 | Each app does what its policy says without an email to the company |
 
-Phases 2, 3, and 4 can proceed independently after the baseline is understood. C01 must finish before claiming full guide continuity in W01/X03. P01 and a decision in P05 precede a CAS implementation. R01 is blocked only on GitHub authorization; it does not prevent local verification elsewhere. X03 depends on every required item, adopted proposal, and decision disposition. A failed new release pauses further destructive retirement until that failure is resolved.
+Phase 6 was adopted by the owner on December 31, 2026 and can start at any time. Phases 2, 3, and 4 can proceed independently after the baseline is understood. C01 must finish before claiming full guide continuity in W01/X03. P01 and a decision in P05 precede a CAS implementation. R01 is blocked only on GitHub authorization; it does not prevent local verification elsewhere. X03 depends on every required item, adopted proposal, and decision disposition. A failed new release pauses further destructive retirement until that failure is resolved.
 
 ## Phase 1 Close merge gaps
 
@@ -204,6 +205,34 @@ Closing this task requires explicit dispositions, not implementation of every po
 Run the three-product journey: read a Labthrift guide, open and resume the matching ByteRush project, follow clearly labeled Plan instructions, and use Plan as a separate notebook. Recheck healthy domains and authenticated boundaries, independent accounts/databases, no automatic gear installation, and the completed Runs inventory. Deploy only repositories with runtime/content changes; documentation-only updates do not require redeployment.
 
 **Done when:** every requirement group below links to evidence containing the tested commit, environment, date, result, and remaining limits. Record deployed versions separately from commits and local results. Update affected release-status files and ADR execution notes, verify guide links and repository documentation links, and close the roadmap only after remaining limitations have an explicit disposition.
+
+## Phase 6 Keep the published policies
+
+The [LabThrift policies](https://digifender.com/legal/labthrift) took effect on December 31, 2026. The owner asked on that date for these promises to be built into the apps. Until a task ships, the promise still applies and is handled by hand through legal@digifender.com. When one ships, change the policy text in `digifender-website` (`content/labthrift/`) to match.
+
+### L01 Delete a ByteRush account in the app
+
+**Status:** Open. **Owner:** ByteRush frontend/backend. **Dependency:** none.
+
+The [privacy notice](https://digifender.com/legal/labthrift/privacy) tells people to email us to delete a ByteRush account and its synced copy. Lab plan already does this in the app with `DELETE /auth/me`; use it as the model. In ByteRush, `credentials`, `sessions`, `progress`, `quiz_answers` and `inventory` cascade from `users`. Check `challenges`, which does not. `DELETE /api/sync` only resets progress and is not account deletion.
+
+**Done when:** a signed-in person can delete the account from the profile page after a clear confirmation and a fresh passkey check. The server removes every row for that user and ends all sessions, and the cookie is cleared. The app offers a backup first, says what happens to the copy on this device, and lets the person keep or clear it. A second device that is still open cannot sync the old progress back or recreate the account. Tests cover another user's data staying intact, a repeated request and an expired session. The privacy notice then describes the button instead of the email.
+
+### L02 Accept the terms and confirm age when creating an account
+
+**Status:** Open. **Owner:** ByteRush and Plan. **Dependency:** none.
+
+The [terms](https://digifender.com/legal/labthrift/terms) require people to be at least 13, and to have a parent's or guardian's permission if they are under 18. Neither app asks today.
+
+**Done when:** account creation in both apps shows an unticked box that links to the terms and privacy notice and confirms the age rule. Do not collect a birth date. The server refuses registration without it and stores the policy version and time with the account. Existing accounts are asked once at their next sign-in. Reading guides and using ByteRush without an account stay open to everyone. Tests cover a missing, false and accepted value.
+
+### L03 Enforce retention
+
+**Status:** Open. **Owner:** ByteRush and Plan backends. **Dependency:** none.
+
+The privacy notice says sign-in sessions stop working after 30 days. Expired sessions, used passkey challenges and old enrollment codes should not stay in the database.
+
+**Done when:** a scheduled job in each Worker removes expired sessions, challenges and enrollment codes, a test proves that live ones stay, and logs are kept no longer than the 30 days the notice allows.
 
 ## Requirement coverage
 

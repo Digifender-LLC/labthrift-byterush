@@ -32,3 +32,7 @@ Merging to `main` deploys this repository to Cloudflare automatically through Cl
 - Check the result on the commit's Workers Builds check in GitHub. If the build failed, fix it with another PR; do not deploy around it.
 - The build only has this repository. Files outside the repo, gitignored files and local secrets are not available to it.
 - Migrations in `migrations/` are applied automatically before the new code goes live, so each migration must be safe while the previous version of the Worker is still serving.
+
+## Published policies
+
+The [LabThrift policies](https://digifender.com/legal/labthrift) are commitments. Open tasks that keep them true (in-app account deletion, accepting terms and age at sign-up, retention) are L01 to L03 in the [shared roadmap](docs/ROADMAP.md). Update the policy text in `digifender-website` when behavior it describes changes.
