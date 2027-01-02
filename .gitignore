@@ -13,3 +13,6 @@ dist/
 coverage/
 
 *.tsbuildinfo
+
+# Written by the release build: the commit that is live
+/out/release.txt
