@@ -69,7 +69,7 @@ jobs:
       - name: Verify the live release
         run: |
           set -euo pipefail
-          for attempt in {1..80}; do
+          for attempt in {1..60}; do
             release=$(curl --fail --silent --max-time 8 "https://tech-dose.digifender-llc.workers.dev/release.txt?c=$GITHUB_SHA-$attempt" || true)
             if test "$release" = "$GITHUB_SHA"; then
               echo "tech-dose is live in Digifender LLC at $GITHUB_SHA"
